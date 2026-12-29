@@ -182,4 +182,6 @@ html,body{overscroll-behavior:none}
 #scTitle .btn{background:linear-gradient(#3a94d8,#1f6bb0);border-color:#10305a;text-shadow:0 2px 0 #10305a;box-shadow:0 5px 0 #10305a}
 #scTitle .btn.pri{background:linear-gradient(#ffe14a,#ffbf1f);color:#1d1630;border:4px solid #1d1630;box-shadow:0 6px 0 #1d1630;text-shadow:none}
 @media (orientation:landscape){#scTitle{padding-left:50%}}
-#kv{position:fixed;left:0;top:0;width:100%;height:100%;display:none;pointer-events:none;box-sizing:border-box;padding-top:env(safe-area-inset-top);z-index:29
+#kv{position:fixed;left:0;top:0;width:100%;height:100%;display:none;pointer-events:none;box-sizing:border-box;padding-top:env(safe-area-inset-top);z-index:29}
+
+#scTitle .vsb{min-width:min(280px,80vw);min-height:48px}
