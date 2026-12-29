@@ -329,7 +329,7 @@ function drawPlayer(){
 }
 function drawWorld(){
  const p=PAL[curStage];
- const shk=Math.round(shake*SET.shake);
+ const shk=Math.round(shake*SET.shake*.4);
  let ox=shk>0?ri(-shk,shk):0,oy=shk>0?ri(-shk,shk):0;
  camRX=clamp(Math.round(camX)+ox,0,Math.max(0,LW*TS-VW));
  camRY=VH>=LH*TS?Math.round((LH*TS-VH)/2)+oy:clamp(Math.round(camY)+oy,0,LH*TS-VH);
@@ -482,7 +482,7 @@ function render(){
   drawHUD();
   VW=ow;VH=oh;cx.setTransform(1,0,0,1,0,0);
  }
- if(flashRed>0){cx.globalAlpha=Math.min(0.35,flashRed);cx.fillStyle='#c00';cx.fillRect(0,0,VW,VH);cx.globalAlpha=1}
+ if(flashRed>0){cx.globalAlpha=Math.min(0.16,flashRed);cx.fillStyle='#c00';cx.fillRect(0,0,VW,VH);cx.globalAlpha=1}
  if(fade>0){cx.globalAlpha=fade;cx.fillStyle='#000';cx.fillRect(0,0,VW,VH);cx.globalAlpha=1}
  flushText(1-fade);
 }
