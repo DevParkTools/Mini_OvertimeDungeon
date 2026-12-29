@@ -46,12 +46,17 @@ function openSet(from){
  const box=$('setList');box.innerHTML='';
  for(let i=0;i<SETUI.length;i++){
   const c=SETUI[i];
+  if(c.a&&!DPRotate.can)continue;
   if(c.h){box.appendChild(mkEl('div','sech',c.h));continue}
   const row=mkEl('div','srow');
   const l=mkEl('div','l',c.l);
   if(c.s)l.appendChild(mkEl('small','',c.s));
   row.appendChild(l);
-  if(c.o){
+  if(c.a){
+   const seg=mkEl('div','seg');
+   segBtn(seg,c.v(),'',false,false,()=>{c.a();openSet(setFrom)});
+   row.appendChild(seg);
+  }else if(c.o){
    const seg=mkEl('div','seg');
    for(let j=0;j<c.o.length;j++){
     const ov=c.o[j];

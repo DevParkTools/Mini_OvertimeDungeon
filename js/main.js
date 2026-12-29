@@ -100,6 +100,8 @@ bind('bDTitle',toHub);
 bind('bWRetry',startRun);
 bind('bWShop',()=>openShop('scWin'));
 bind('bWTitle',toHub);
+bind('bRot',()=>DPRotate.toggle());
+$('bRot').style.display=DPRotate.can?'':'none';
 bind('bFull',()=>{
  const el=document.documentElement;
  if(document.fullscreenElement){const p=document.exitFullscreen();if(p&&p.catch)p.catch(()=>{})}
