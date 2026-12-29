@@ -40,41 +40,6 @@ function buildShop(){
   row.appendChild(nm);row.appendChild(lv2);row.appendChild(btn);box.appendChild(row);
  }
 }
-function openSet(from){
- setFrom=from;
- const sc0=$('scSet').scrollTop;
- const box=$('setList');box.innerHTML='';
- for(let i=0;i<SETUI.length;i++){
-  const c=SETUI[i];
-  if(c.a&&!DPRotate.can)continue;
-  if(c.h){box.appendChild(mkEl('div','sech',c.h));continue}
-  const row=mkEl('div','srow');
-  const l=mkEl('div','l',c.l);
-  if(c.s)l.appendChild(mkEl('small','',c.s));
-  row.appendChild(l);
-  if(c.a){
-   const seg=mkEl('div','seg');
-   segBtn(seg,c.v(),'',false,false,()=>{c.a();openSet(setFrom)});
-   row.appendChild(seg);
-  }else if(c.o){
-   const seg=mkEl('div','seg');
-   for(let j=0;j<c.o.length;j++){
-    const ov=c.o[j];
-    segBtn(seg,ov[1],'',SET[c.k]===ov[0],false,()=>{SET[c.k]=ov[0];onSetChange(c.k);openSet(setFrom)})
-   }
-   row.appendChild(seg);
-  }else{
-   const inp=document.createElement('input');inp.type='range';inp.min=c.r[0];inp.max=c.r[1];inp.step=c.r[2];inp.value=SET[c.k];
-   const vl=mkEl('span','',Math.round(SET[c.k]*100)+'%');vl.style.minWidth='42px';
-   inp.addEventListener('input',()=>{SET[c.k]=parseFloat(inp.value);vl.textContent=Math.round(SET[c.k]*100)+'%';if(c.k==='mus'||c.k==='sfx')applyVol()});
-   inp.addEventListener('change',()=>{onSetChange(c.k);if(c.k==='sfx')sfx('hit')});
-   row.appendChild(inp);row.appendChild(vl);
-  }
-  box.appendChild(row);
- }
- showScr('scSet');
- $('scSet').scrollTop=sc0;
-}
 function openShop(from){shopFrom=from;buildShop();showScr('scShop')}
 function updateRoomLogic(){
  const px=P.x/TS;
@@ -84,6 +49,7 @@ function updateRoomLogic(){
  }
  if(r!==null&&r.lockable&&!r.locked&&!r.cleared&&px>r.x0+3.5&&px<r.x0+r.w-3.5&&!P.dead)lockRoom(r,P.rm);
 }
+const BIC=['💪','💊','👟','🎯','🍱','☕','📄','🌶','💰'];
 function openChoice(bonus,mid){
  $('chSub').textContent=mid?'첫 방 통과 선물입니다':'하나만 가져갈 수 있습니다';
  const box=$('chList');box.innerHTML='';
@@ -145,9 +111,9 @@ function drawHUD(){
  }
  const cs=run.cores;
  let dg=1,t=cs;while(t>=10){t=(t/10)|0;dg++}
- const cw=dg*4+10,cxp=VW-cw-6-(parseFloat(cv.style.top)<50?Math.round(96/(SC*HSC)):0);
- R(cxp+1,y,3,5,'#ffe066');R(cxp,y+1,5,3,'#ffe066');R(cxp+2,y+1,1,1,'#fff');
- drawNum(cs,cxp+8,y,'#ffe066',1);
+ const cw=dg*4+10,por=VH>VW,cxp=VW-cw-6-(!por&&parseFloat(cv.style.top)<50?Math.round(96/(SC*HSC)):0),y1=por?y+12:y;
+ R(cxp+1,y1,3,5,'#ffe066');R(cxp,y1+1,5,3,'#ffe066');R(cxp+2,y1+1,1,1,'#fff');
+ drawNum(cs,cxp+8,y1,'#ffe066',1);
  const rw=7,tot=rooms.length*rw,rx=Math.round((VW-tot)/2),ry=VH-8;
  if(!touchShown()||VW>=280){
   for(let i=0;i<rooms.length;i++){

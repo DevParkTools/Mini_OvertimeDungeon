@@ -35,6 +35,15 @@ document.addEventListener('touchmove',e=>{const t=e.target;if(t&&t.closest&&t.cl
 document.addEventListener('gesturestart',e=>e.preventDefault());
 let touchOn=('ontouchstart' in window)||navigator.maxTouchPoints>0;
 const tbs=document.querySelectorAll('.tb');
+const padEl=$('dpad'),padBtns=[...padEl.querySelectorAll('.tb')];
+function padSlide(e){
+ let l=false,r=false,u=false,d=false;
+ if(e){
+  const q=padEl.getBoundingClientRect(),dx=(e.clientX-q.left)/q.width-.5,dy=(e.clientY-q.top)/q.height-.5;
+  l=dx<-.14;r=dx>.14;u=dy<-.2;d=dy>.2;
+ }
+ for(const b of padBtns){const k=b.dataset.a,v=k==='left'?l:k==='right'?r:k==='up'?u:d;if(v&&!tHeld[k])edge[k]=true;tHeld[k]=v;b.classList.toggle('on',v)}
+}
 tbs.forEach(el=>{
  const a=el.dataset.a;
  el.addEventListener('pointerdown',e=>{
@@ -43,7 +52,9 @@ tbs.forEach(el=>{
   tHeld[a]=true;edge[a]=true;el.classList.add('on');audioInit();
   if(SET.vib&&navigator.vibrate){try{navigator.vibrate(8)}catch(x){}}
  });
- const up=()=>{tHeld[a]=false;el.classList.remove('on')};
+ const dir=el.parentElement.id==='dpad';
+ const up=()=>{tHeld[a]=false;el.classList.remove('on');if(dir)padSlide(null)};
+ if(dir)el.addEventListener('pointermove',e=>{if(el.hasPointerCapture(e.pointerId))padSlide(e)});
  el.addEventListener('pointerup',up);
  el.addEventListener('pointercancel',up);
  el.addEventListener('lostpointercapture',up);
@@ -75,7 +86,7 @@ for(let i=0;i<48;i++)ebolts.push({on:false,x:0,y:0,vx:0,vy:0,w:5,h:5,dmg:0,l:0,k
 for(let i=0;i<4;i++)bombs.push({on:false,x:0,y:0,vx:0,vy:0,t:0});
 for(let i=0;i<90;i++)picks.push({on:false,kind:0,x:0,y:0,vx:0,vy:0,age:0,v:1,mag:false});
 let pi=0,ti=0;
-let setFrom='scTitle',helpFrom='scTitle';
+let helpFrom='scTitle';
 let hubDay=false;
 bind('bStart',()=>{buildSlots();showScr('scSlots')});
 bind('bSlotBack',toTitle);
@@ -84,10 +95,9 @@ bind('bShop',()=>openShop('scHub'));
 bind('bShopBack',()=>{showScr(shopFrom);if(shopFrom==='scHub')buildHub();else updateTitleInfo()});
 bind('bHelp',()=>{helpFrom='scTitle';showScr('scHelp')});
 bind('bHelpBack',()=>showScr(helpFrom));
-bind('bTSet',()=>openSet('scTitle'));
-bind('bHSet',()=>openSet('scHub'));
-bind('bPSet',()=>openSet('scPause'));
-bind('bSetBack',()=>{showScr(setFrom)});
+bind('bTSet',()=>DPSettings.open());
+bind('bHSet',()=>DPSettings.open());
+bind('bPSet',()=>DPSettings.open());
 bind('bHSlot',()=>{buildSlots();showScr('scSlots')});
 bind('bHTitle',toTitle);
 bind('btnSnd',()=>setMute(!SET.mute));

@@ -368,7 +368,7 @@ function finishRun(){
  if(P.dead)onDeath(false);else onWin();
 }
 function hint(id,t){
- if(save.runs>0||hintDone[id]||hintCd>0)return;
+ if(save.runs>0||hintDone[id]||hintCd>0||Match.playing)return;
  hintDone[id]=true;hintCd=3;toast(t);
 }
 function tutorial(dt){

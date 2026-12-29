@@ -40,7 +40,7 @@ function layout(){
  VH=Math.max(100,Math.floor(ahD/k));
  cv.width=VW;cv.height=VH;
  cx.imageSmoothingEnabled=false;
- KK=k;tcv.width=VW*k;tcv.height=VH*k;
+ KK=Math.max(1,k*Math.min(1,DPQuality.ratio/dpr));tcv.width=Math.round(VW*KK);tcv.height=Math.round(VH*KK);
  const cw=VW*k/dpr,ch=VH*k/dpr;
  cv.style.width=cw+'px';cv.style.height=ch+'px';
  cv.style.left=Math.floor((aw-cw)/2)+'px';cv.style.top=Math.floor((ah-ch)/2)+'px';

@@ -12,7 +12,7 @@ const UPS=[
 {n:'두루마리 리필',d:'휴지 재충전 속도 +12%',max:6,c:25},
 {n:'강력 세제',d:'폭탄 재사용 시간 -8%',max:5,c:30}
 ];
-const SET={mute:false,mus:0.7,sfx:0.8,shake:1,res:'max',touch:'auto',ts:1,op:0.55,joy:false,lefty:false,hud:0,dmg:true,vib:true,assist:true};
+const SET={mute:false,mus:0.7,sfx:0.8,shake:1,res:'max',touch:'auto',ts:1,op:0.8,joy:false,lefty:false,hud:0,dmg:true,vib:true,assist:true};
 const DIFF=[{n:'보통',hp:1,dmg:1,core:1,req:0},{n:'어려움',hp:1.4,dmg:1.3,core:1.4,req:1},{n:'지옥',hp:1.9,dmg:1.7,core:2,req:2}];
 const WP=[{n:'대걸레',d:'균형형',sp:1,dm:1,rc:1,kb:1,req:1,c0:'#7ddc6a',c1:'#f5ffe0'},{n:'화장실 솔',d:'빠르고 가볍다',sp:0.72,dm:0.7,rc:0.85,kb:0.8,req:2,c0:'#b08a4a',c1:'#f1d9a8'},{n:'변기 뚜껑',d:'느리지만 묵직하다',sp:1.45,dm:1.9,rc:1.25,kb:1.4,req:3,c0:'#ff6b9a',c1:'#ffffff'}];
 const save={cores:0,up:[0,0,0,0,0,0,0,0],runs:0,wins:0,best:0,diff:0,wpn:0,kills:0,day:''};
@@ -62,30 +62,8 @@ const CLRL=['길 비켜 주세요','급하면 다 된다','화장실이 보인�
 const STAMPS=['다음 분','여기도 고장','옆 건물로 가세요','바닥 청소 완료','내일 다시 오세요','점검 연장합니다'];
 const TLINES=['전 층 화장실이 오늘 동시에 점검에 들어갔다','다리를 꼬면 3분은 버틸 수 있다','정수기 옆에 화장실이 있다는 소문이 있다','12층 화장실에는 줄이 42명 있다','임원 화장실에는 비데가 세 대 있다','마지막 칸에는 아직 누가 있다'];
 const RANKS=['인턴','사원','대리','과장','차장','부장'];
-const SCR=['scTitle','scSlots','scHub','scSet','scChoice','scShop','scHelp','scPause','scDead','scWin'];
+const SCR=['scTitle','scSlots','scHub','scChoice','scShop','scHelp','scPause','scDead','scWin'];
 const UP_IC=['❤','⚔','👢','☕','🎯','◆','📄','💣'];
-const SETUI=[
-{h:'소리'},
-{k:'mute',l:'소리',o:[[false,'켜짐'],[true,'꺼짐']]},
-{k:'mus',l:'배경음 볼륨',r:[0,1,0.05]},
-{k:'sfx',l:'효과음 볼륨',r:[0,1,0.05]},
-{h:'화면'},
-{k:'res',l:'해상도',s:'도트가 촘촘할수록 선명하고 넓게 보입니다',o:[['max','최대'],['std','표준'],['low','크게']]},
-{k:'shake',l:'화면 흔들림',r:[0,1.5,0.1]},
-{k:'dmg',l:'데미지 숫자',o:[[true,'표시'],[false,'숨김']]},
-{k:'hud',l:'HUD 크기',o:[[0,'자동'],[1,'작게'],[2,'보통'],[3,'크게']]},
-{k:'vib',l:'진동 (모바일)',o:[[true,'켜짐'],[false,'꺼짐']]},
-{l:'화면 회전',a:()=>DPRotate.toggle(),v:()=>DPRotate.on?'켜짐':'꺼짐'},
-{h:'조작 보조'},
-{k:'assist',l:'조작 보조',s:'자동 조준 · 공격 꾹 누르면 연속 공격 (모바일 추천)',o:[[true,'켜짐'],[false,'꺼짐']]},
-{h:'터치 조작'},
-{k:'touch',l:'터치 버튼 표시',s:'자동: 터치 기기에서만 표시',o:[['auto','자동'],['on','항상'],['off','숨김']]},
-{k:'joy',l:'이동 방식',o:[[false,'방향 버튼'],[true,'조이스틱']]},
-{k:'lefty',l:'왼손 배치',o:[[false,'기본'],[true,'좌우 반전']]},
-{k:'ts',l:'버튼 크기',r:[0.7,1.5,0.05]},
-{k:'op',l:'버튼 투명도',r:[0.2,1,0.05]}
-];
-const BIC=['💪','💊','👟','🎯','🍱','☕','📄','🌶','💰'];
 const MC=[{ag:130,rg:26,wu:0.42,sw:0.14,rc:0.45,cd:1.1,lu:60,jmp:300},null,null,{ag:160,rg:38,wu:0.72,sw:0.2,rc:0.85,cd:1.6,lu:90,jmp:0}];
 const FONT=['111101101101111','010110010010111','111001111100111','111001111001111','101101111001001','111100111001111','111100111101111','111001001010010','111101111101111','111101111001111','000101010101000'];
 const TWIN=[];
