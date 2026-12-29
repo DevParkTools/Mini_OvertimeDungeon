@@ -107,7 +107,10 @@ function renderLevel(p){
   }
  }
  g.globalAlpha=1;
+ const sol=(x,y)=>gt(x,y)===1;
+ for(let ty=2;ty<LH;ty++)for(let tx=0;tx<LW;tx++)if(gt(tx,ty)!==1){const m=DPFX.aoMask(sol,tx,ty);if(m)g.drawImage(DPFX.ao(m),tx*TS,ty*TS)}
 }
+const rollR=new DPFX.Ribbon(14),wpR=new DPFX.Ribbon(10);
 function addText(x,y,v,c,big){if(!SET.dmg)return;const t=texts[ti];ti=(ti+1)%texts.length;t.on=true;t.x=x;t.y=y;t.v=v;t.l=0.8;t.c=c;t.big=big}
 function updateCam(d){
  const tx=P.x+P.face*30-VW/2,ty=P.y-VH*0.58+(P.vy>260?28:0);
@@ -240,6 +243,9 @@ function drawEnemy(e){
  if(e.burn>0&&!e.dead)R(x-1,y-e.h-(e.elite?12:5),3,3,((tAnim*12)|0)&1?'#ff9f3a':'#ffe066');
 }
 function drawPlayer(){
+ if(P.roll>0&&!P.dead)rollR.push(P.x,P.y-8,50);else rollR.fade();
+ if(!(P.atk>0))wpR.fade();
+ rollR.draw(cx,0,0,15,'#7ff6ff',.55);wpR.draw(cx,0,0,9,'#bff4ff',.8);
  const f=P.face,x=Math.round(P.x),y=Math.round(P.y),wp=WP[P.wpn];
  cf=P.hurt>0.2;
  if(P.dead){if(gdraw('p_dead',x,y,1,cf)){cf=false;return}R(x-8,y-4,16,4,'#d7dfe4');R(x-8,y-6,5,6,'#f2c9a0');R(x-8,y-7,5,2,'#232a2f');R(x-2,y-4,2,4,'#d63c3c');R(x+6,y-3,3,3,'#283238');R(x-6,y-5,2,1,'#232a2f');cf=false;return}
@@ -272,7 +278,8 @@ function drawPlayer(){
    const a=a0+(a1-a0)*Math.min(1,fr*1.5),ux=Math.cos(a)*f,uy=Math.sin(a),sx=x+f*2,sy=y-11;
    const th=Math.round((Math.atan2(uy,ux)*57.2958+180)/15)%24;
    gdraw('w'+P.wpn+'_'+(n===3?1:0)+'_'+wi(th),sx,sy,1,cf);
-   if(fr>0.08&&fr<0.9){
+   if(fr>0.04&&fr<0.95)wpR.push(sx+ux*len,sy+uy*len,60);
+   if(fr>0.08&&fr<0.9&&!DPFX.on){
     const dir=a1>a0?1:-1;
     for(let k=1;k<=7;k++){
      const ak=a-dir*0.17*k,rr=len+2;
@@ -410,6 +417,7 @@ function drawWorld(){
   const a=arrows[i];
   if(!a.on)continue;
   const sx=a.vx>=0?1:-1;
+  DPFX.streak(cx,a.x,a.y,a.vx,a.vy||0,26,4,'#e8f4ff',.8);
   if(!gdraw('arrow',a.x+(sx>0?2:-1),a.y,sx,false)){R(a.x-(sx>0?6:0),a.y-1,7,3,'#ffffff');R(a.x-(sx>0?6:0),a.y+1,7,1,'#bccfdc');R(a.x+(sx>0?1:-2),a.y-2,2,5,'#ffffff');R(a.x-(sx>0?4:-2),a.y-3,3,2,'#e1ecf3')}
  }
  for(let i=0;i<bombs.length;i++){
@@ -421,6 +429,7 @@ function drawWorld(){
  for(let i=0;i<ebolts.length;i++){
   const b=ebolts[i];
   if(!b.on)continue;
+  DPFX.streak(cx,b.x,b.y-(b.k===1?4:0),b.vx,b.vy||0,22,6,'#ff7a4a',.8);
   if(b.k===1){
    const s=b.vx>0?1:-1,x=Math.round(b.x),y=Math.round(b.y);
    if(!gdraw('bolt',x,y-3,s,false)){R(x-6,y-3,12,3,'#ff9f6e');R(x-4*s-(s>0?0:0),y-8,4,5,'#ffcf9e');R(x+2*s,y-6,3,3,'#ff6b3a');R(x-3,y-2,6,2,'#ffffff')}
@@ -465,6 +474,8 @@ function render(){
   return;
  }
  drawWorld();
+ if(SET.shake>0)DPFX.rise(shake,7,11,(P.x-camRX)/VW,(P.y-14-camRY)/VH);
+ DPFX.radial(cx,cv);
  {
   const hs=SET.hud>0?SET.hud:clamp(Math.round(Math.min(VW,VH)/170),1,3),ow=VW,oh=VH;
   HSC=hs;VW=ow/hs;VH=oh/hs;cx.setTransform(hs,0,0,hs,0,0);

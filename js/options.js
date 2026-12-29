@@ -9,6 +9,7 @@ rows:[
 setSwitch('sound','소리 끄기','mute'),
 setRange('sound','배경음','mus',0,1),
 setRange('sound','효과음','sfx',0,1),
+DPFX.row,
 setChoice('screen','화면 배율','res',[['max','넓게'],['std','보통'],['low','크게']]),
 setChoice('screen','글자 크기','hud',[[0,'자동'],[1,'작게'],[2,'보통'],[3,'크게']]),
 setRange('screen','화면 흔들림','shake',0,1.5),

@@ -189,3 +189,4 @@ html,body{overscroll-behavior:none}
 .tb{background:radial-gradient(circle at 35% 28%,rgba(120,176,214,.75),rgba(16,32,44,.85));border-color:rgba(226,242,255,.85)}
 .tb::before{content:'';position:absolute;inset:-7px;border-radius:50%}
 @media (orientation:portrait){#bossBar{top:calc(max(6px,env(safe-area-inset-top)) + 122px);width:88vw}}
+@media (orientation:landscape){#bossBar{top:calc(max(6px,env(safe-area-inset-top)) + 34px);width:min(340px,42vw)}}
